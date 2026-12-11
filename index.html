@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.Velayutha Nadar &amp; Sons — 3D Showroom</title>
+<meta name="claude:search" content="A creative website redesign for a long-running family store selling electronics, home appliances, furniture, steel vessels and pure silver. Every product is shown as an interactive 3D model that visitors can rotate, zoom and recolour, with a spinning turntable hero, a 3D showroom with category tabs, a heritage section and a visit-the-store card. Dark, warm, gold-accented retail landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark warm showroom, gold accent = heritage + silver, Fraunces display + Manrope body */
+:root{--bg:#0f0d0a;--bg2:#16130e;--card:#1b1812;--ink:#f3ede2;--muted:#a79f91;--gold:#e0a83e;--gold2:#f6d58a;--line:rgba(243,237,226,.12);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+nav.top.solid{background:rgba(15,13,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+.logo-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--gold),#7a4a16,var(--gold2),var(--gold));color:#1a1206;font-family:Fraunces;font-size:15px;font-weight:800}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.links{display:flex;gap:30px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#1a1206}.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{border:1px solid var(--line)}.btn-ghost:hover{background:rgba(255,255,255,.05)}
+@media(max-width:860px){.links{display:none}}
+</style>
+<nav class="top" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="logo-mark">SVN</span><span>S.Velayutha Nadar &amp; Sons<small>Surandai · Since 86+ years</small></span></a>
+    <div class="links"><a href="#showroom">3D Showroom</a><a href="#categories">Categories</a><a href="#legacy">Our Legacy</a><a href="#visit">Visit</a></div>
+    <a class="btn btn-gold" href="https://wa.me/919047806600?text=Hi%2C%20I%20saw%20your%203D%20showroom%20and%20want%20to%20enquire." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(224,168,62,.22),transparent 60%);filter:blur(10px);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;position:relative}
+.hero h1{font-size:clamp(48px,7.4vw,112px)}
+.hero h1 em{font-style:italic;font-weight:400;background:linear-gradient(90deg,var(--gold2),var(--gold) 50%,#c97a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:26px 0 34px;max-width:520px;color:var(--muted);font-size:18px}
+.tamil{font-size:15px;color:var(--gold2);margin-top:22px;opacity:.85}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stage{position:relative;height:min(76vh,680px)}
+#heroCanvas{width:100%;height:100%;display:block}
+.hero-tag{position:absolute;padding:10px 16px;border-radius:14px;background:rgba(27,24,18,.75);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;pointer-events:none}
+.hero-tag b{display:block;font-family:Fraunces;font-size:20px;color:var(--gold2)}
+.ht1{left:2%;top:16%}.ht2{right:4%;bottom:14%}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-stage{height:58vh;order:-1;margin-top:-10px}.hero{padding-top:90px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Surandai's most trusted store</div>
+      <h1 style="margin-top:18px">86 years.<br>Now in <em>3D.</em></h1>
+      <p class="lead">TVs, ACs, fridges, furniture, steel vessels and pure silver — spin every product, zoom into the details and pick your colour before you even walk in.</p>
+      <div class="hero-cta">
+        <a href="#showroom" class="btn btn-gold">Enter the 3D Showroom →</a>
+        <a href="#visit" class="btn btn-ghost">Visit the store</a>
+      </div>
+      <div class="tamil">சரியான இடம் · சரியான விலை — Right Place, Right Price</div>
+    </div>
+    <div class="hero-stage reveal">
+      <canvas id="heroCanvas" aria-label="Rotating 3D turntable of store products"></canvas>
+      <div class="hero-tag ht1"><b>86+</b>years of trust</div>
+      <div class="hero-tag ht2"><b>5</b>departments, one address</div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<style>
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.mq-track{display:flex;gap:56px;width:max-content;padding:22px 0;animation:mq 32s linear infinite;font-family:Fraunces;font-size:clamp(22px,3vw,36px);font-style:italic;color:var(--muted)}
+.mq-track span::after{content:"✦";margin-left:56px;color:var(--gold);font-style:normal;font-size:.6em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>LED Televisions</span><span>Air Conditioners</span><span>Refrigerators</span><span>Washing Machines</span><span>Furniture</span><span>Steel Vessels</span><span>Pure Silver</span>
+  <span>LED Televisions</span><span>Air Conditioners</span><span>Refrigerators</span><span>Washing Machines</span><span>Furniture</span><span>Steel Vessels</span><span>Pure Silver</span>
+</div></div>
+
+<style>
+.section{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{font-size:clamp(38px,5vw,68px);margin-top:12px}
+.sec-head p{max-width:420px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted);transition:.25s}
+.tab:hover{color:var(--ink)}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.show{display:grid;grid-template-columns:1fr 380px;gap:22px}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;min-height:560px;background:radial-gradient(ellipse at 50% 35%,#3a2c18 0%,#1a150e 55%,#0f0d0a 100%);border:1px solid var(--line)}
+#stageCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}#stageCanvas:active{cursor:grabbing}
+.stage-ui{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.hint{font-size:12px;color:var(--muted);background:rgba(15,13,10,.6);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.chip-btn{pointer-events:auto;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(15,13,10,.6);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.chip-btn.on{color:var(--gold2);border-color:rgba(224,168,62,.5)}
+.stage-badge{position:absolute;left:20px;top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);pointer-events:none}
+.info{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.info .cat{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.info h3{font-size:36px;margin:10px 0 14px}
+.info p{color:var(--muted);font-size:15px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.specs span{font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sw-label{font-size:12px;color:var(--muted);margin:6px 0 10px;letter-spacing:.1em;text-transform:uppercase}
+.swatches{display:flex;gap:10px;margin-bottom:24px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);transition:transform .2s}
+.sw:hover{transform:scale(1.1)}.sw.on{border-color:var(--gold2)}
+.info .btn{margin-top:auto;justify-content:center}
+.info .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 10px;scrollbar-width:thin}
+.card{flex:0 0 190px;min-width:0;scroll-snap-align:start;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:12px;text-align:left;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px)}.card.on{border-color:var(--gold)}
+.card .ph{aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 50% 40%,#3a2c18,#15120c);display:grid;place-items:center;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .ph .ld{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card b{display:block;font-size:14px;margin-top:10px}.card small{color:var(--muted);font-size:12px}
+.rail-nav{display:flex;gap:8px}.rail-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}.rail-nav button:hover{background:rgba(255,255,255,.06)}
+.sample{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:980px){.show{grid-template-columns:1fr}.stage{min-height:440px}}
+</style>
+<section class="section" id="showroom">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Interactive</div><h2>The 3D Showroom</h2></div>
+      <p>Drag to rotate, scroll or pinch to zoom, tap a colour to repaint. Every product in the store, from every angle.</p>
+    </div>
+    <div class="tabs reveal" id="tabs" role="tablist"></div>
+    <div class="show reveal">
+      <div class="stage">
+        <canvas id="stageCanvas" aria-label="Interactive 3D product viewer"></canvas>
+        <div class="stage-badge">360° view</div>
+        <div class="stage-ui">
+          <span class="hint">⟲ Drag · ⊕ Zoom</span>
+          <span style="display:flex;gap:8px"><button class="chip-btn on" id="spinBtn">Auto-spin</button><button class="chip-btn" id="resetBtn">Reset view</button></span>
+        </div>
+      </div>
+      <aside class="info" aria-live="polite">
+        <div class="cat" id="pCat"></div>
+        <h3 id="pName"></h3>
+        <p id="pDesc"></p>
+        <div class="specs" id="pSpecs"></div>
+        <div id="pSwWrap"><div class="sw-label">Choose finish</div><div class="swatches" id="pSw"></div></div>
+        <a class="btn btn-gold" id="pEnq" target="_blank" rel="noopener" href="https://wa.me/919047806600">Enquire on WhatsApp</a>
+        <div class="note">Or call 90478 06600 for today's price</div>
+      </aside>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:26px">
+      <div class="sample">Sample product listings — models, brands and prices vary in store.</div>
+      <div class="rail-nav"><button id="railPrev" aria-label="Previous products">←</button><button id="railNext" aria-label="Next products">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Products"></div>
+  </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat-tile{position:relative;border-radius:var(--r);padding:30px;min-height:240px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;transition:transform .4s,border-color .4s}
+.cat-tile:hover{transform:translateY(-6px);border-color:rgba(224,168,62,.5)}
+.cat-tile .n{position:absolute;top:22px;right:26px;font-family:Fraunces;font-size:64px;font-style:italic;color:rgba(224,168,62,.16);line-height:1}
+.cat-tile h3{font-size:30px}.cat-tile p{color:var(--muted);font-size:14px;margin-top:6px}
+.cat-tile .go{margin-top:16px;font-size:13px;font-weight:700;color:var(--gold)}
+.cat-tile::after{content:"";position:absolute;inset:auto -30% -60% auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.5;transition:opacity .4s}
+.cat-tile:hover::after{opacity:.9}
+.c1{grid-column:span 3;--glow:rgba(217,98,43,.5)}.c2{grid-column:span 3;--glow:rgba(70,140,200,.45)}
+.c3{grid-column:span 2;--glow:rgba(31,111,107,.55)}.c4{grid-column:span 2;--glow:rgba(200,210,220,.35)}.c5{grid-column:span 2;--glow:rgba(246,213,138,.5)}
+@media(max-width:860px){.cats{grid-template-columns:1fr}.cats>*{grid-column:auto!important}}
+</style>
+<section class="section" id="categories" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Shop by category</div><h2>Everything for the home,<br><em style="font-weight:400">under one roof.</em></h2></div></div>
+    <div class="cats">
+      <button class="cat-tile c1 reveal" data-cat="Electronics"><span class="n">01</span><h3>Electronics</h3><p>LED &amp; smart TVs, split and window ACs from top brands.</p><span class="go">View in 3D →</span></button>
+      <button class="cat-tile c2 reveal" data-cat="Appliances"><span class="n">02</span><h3>Appliances</h3><p>Refrigerators, washing machines, mixer grinders and more.</p><span class="go">View in 3D →</span></button>
+      <button class="cat-tile c3 reveal" data-cat="Furniture"><span class="n">03</span><h3>Furniture</h3><p>Sofas, dining chairs and steel almirahs.</p><span class="go">View in 3D →</span></button>
+      <button class="cat-tile c4 reveal" data-cat="Vessels"><span class="n">04</span><h3>Vessels</h3><p>Steel, brass and copper — cookers to kodams.</p><span class="go">View in 3D →</span></button>
+      <button class="cat-tile c5 reveal" data-cat="Pure Silver"><span class="n">05</span><h3>Pure Silver</h3><p>Kuthuvilakku, plates, tumblers and gift sets.</p><span class="go">View in 3D →</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.legacy{background:var(--bg2);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.legacy::before{content:"86";position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:Fraunces;font-weight:800;font-size:46vw;line-height:.8;color:rgba(224,168,62,.04);pointer-events:none}
+.leg-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;position:relative}
+.leg-grid h2{font-size:clamp(38px,5vw,66px);margin:14px 0 24px}
+.leg-grid p{color:var(--muted);margin-bottom:16px;max-width:560px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{border-radius:var(--r);border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.02)}
+.stat b{font-family:Fraunces;font-size:58px;font-weight:600;color:var(--gold2);line-height:1;display:block}
+.stat span{color:var(--muted);font-size:14px}
+.stat.wide{grid-column:span 2;display:flex;align-items:center;gap:20px}
+.stat.wide b{font-size:30px}
+@media(max-width:860px){.leg-grid{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="section legacy" id="legacy">
+  <div class="wrap leg-grid">
+    <div class="reveal">
+      <div class="eyebrow">Our legacy</div>
+      <h2>Three generations.<br><em style="font-weight:400">One promise.</em></h2>
+      <p>For over 86 years, S.Velayutha Nadar &amp; Sons has stood on Kamarajar Salai, Surandai — the store families come back to for a wedding set of vessels, a first TV, a silver lamp for the pooja room, or the sofa that fills a new home.</p>
+      <p>The faces behind the counter have changed over generations. The promise hasn't: genuine products, honest advice and the right price.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="86">0</b><span>+ years serving Surandai</span></div>
+      <div class="stat"><b data-count="5">0</b><span>departments under one roof</span></div>
+      <div class="stat wide"><b>Right Place.<br>Right Price.</b><span>Our motto since day one — now with a 3D showroom you can browse from home.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why div{border-top:1px solid var(--gold);padding-top:22px}
+.why h3{font-size:24px;margin-bottom:8px}.why p{color:var(--muted);font-size:14px}
+@media(max-width:860px){.why{grid-template-columns:1fr 1fr}}
+</style>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Why families choose us</div><h2>Trust you can touch.</h2></div></div>
+    <div class="why">
+      <div class="reveal"><h3>Genuine brands</h3><p>Only authentic products with full manufacturer warranty.</p></div>
+      <div class="reveal"><h3>Honest pricing</h3><p>Right price, every time — no hidden extras.</p></div>
+      <div class="reveal"><h3>Pure silver</h3><p>Hallmark-quality silver articles for pooja and gifting.</p></div>
+      <div class="reveal"><h3>Local service</h3><p>Delivery and after-sales support right here in Surandai.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{border-radius:32px;padding:clamp(34px,6vw,80px);background:linear-gradient(135deg,#2a1f10,#17130d 60%);border:1px solid rgba(224,168,62,.25);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;position:relative;overflow:hidden}
+.visit::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(224,168,62,.35),transparent 65%)}
+.visit h2{font-size:clamp(40px,5.5vw,76px)}
+.visit .addr{margin-top:22px;color:var(--muted);font-size:17px}
+.vcard{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.vrow{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.vrow span{color:var(--muted)}
+.copy-ok{font-size:12px;color:var(--gold2);min-height:18px}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+</style>
+<section class="section" id="visit" style="padding-top:40px">
+  <div class="wrap">
+    <div class="visit reveal">
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow">Come say vanakkam</div>
+        <h2 style="margin-top:14px">See it in 3D.<br>Touch it in store.</h2>
+        <p class="addr">10-9-39, Kamarajar Salai, Surandai, Tenkasi District, Tamil Nadu — in the heart of Surandai, near the bus stand.</p>
+      </div>
+      <div class="vcard">
+        <div class="vrow"><span>Call</span><b>90478 06600</b></div>
+        <div class="vrow"><span>WhatsApp</span><b>+91 90478 06600</b></div>
+        <div class="vrow"><span>Address</span><b>Kamarajar Salai, Surandai</b></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <a class="btn btn-gold" href="https://wa.me/919047806600" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <button class="btn btn-ghost" id="copyBtn">Copy phone number</button>
+        </div>
+        <div class="copy-ok" id="copyOk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:40px 0 50px;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+</style>
+<footer><div class="wrap foot"><span>© S.Velayutha Nadar &amp; Sons, Surandai. Right Place · Right Price.</span><span>3D models are illustrative.</span></div></footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------- helpers ---------- */
+const RB=(w,h,d,r=.05,s=4)=>new RoundedBoxGeometry(w,h,d,s,Math.min(r,w/2-.001,h/2-.001,d/2-.001));
+const std=(c,m=0,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
+const lathe=(pts,m,seg=96)=>{m.side=THREE.DoubleSide;return new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),m);};
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const shadowTex=canvasTex(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(0,0,0,.65)');g.addColorStop(.6,'rgba(0,0,0,.25)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
+function blob(r){const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.003;return m;}
+const steelM=()=>std(0xdfe3e8,1,.16), silverM=()=>std(0xf5f5f7,1,.07), blackM=()=>std(0x0d0d0f,.35,.3), darkGlass=()=>new THREE.MeshPhysicalMaterial({color:0x0b1016,metalness:.2,roughness:.05,clearcoat:1,transparent:true,opacity:.85});
+function label(w,h,txt,color,bg='#05080c',size=.6){return new THREE.MeshBasicMaterial({map:canvasTex(256,Math.round(256*h/w),(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=color;x.font=`700 ${Math.round(H*size)}px Manrope, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,W/2,H/2);})});}
+
+/* ---------- product builders (procedural 3D) ---------- */
+const B={
+tv(){const g=new THREE.Group(),bk=blackM();
+  g.add(mesh(RB(3.2,1.9,.09,.03),bk,0,1.35,0));
+  const t=canvasTex(640,360,(x,w,h)=>{const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1b0f3a');gr.addColorStop(.55,'#d9622b');gr.addColorStop(1,'#f6c65a');x.fillStyle=gr;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,240,210,.95)';x.beginPath();x.arc(w*.68,h*.58,54,0,7);x.fill();x.fillStyle='#140b26';x.beginPath();x.moveTo(0,h);x.lineTo(0,h*.74);x.quadraticCurveTo(w*.28,h*.52,w*.52,h*.8);x.quadraticCurveTo(w*.78,h*.6,w,h*.76);x.lineTo(w,h);x.fill();x.fillStyle='rgba(255,255,255,.85)';x.font='italic 600 30px Fraunces, serif';x.fillText('4K Ultra HD',30,52);});
+  g.add(mesh(new THREE.PlaneGeometry(3.08,1.78),new THREE.MeshBasicMaterial({map:t}),0,1.35,.047));
+  g.add(mesh(new THREE.CylinderGeometry(.05,.07,.42,24),bk,0,.21,-.01));
+  g.add(mesh(RB(1.2,.04,.5,.02),bk,0,.02,0));return g;},
+ac(){const g=new THREE.Group(),w=std(0xf7f7f4,0,.28);g.userData.paint=w;
+  g.add(mesh(RB(3,.9,.75,.24,6),w,0,.9,0));
+  g.add(mesh(RB(2.7,.12,.08,.04),std(0xd9dbd8,0,.4),0,.54,.33));
+  for(let i=0;i<6;i++)g.add(mesh(new THREE.BoxGeometry(2.5,.012,.04),std(0xc9ccca,0,.5),0,1.352,-.22+i*.08));
+  g.add(mesh(new THREE.PlaneGeometry(.42,.16),label(.42,.16,'24°C','#5fe1ff'),.95,.98,.377));
+  g.add(mesh(new THREE.BoxGeometry(.9,.02,.02),std(0x9aa0a6,.8,.3),-.6,.98,.377));return g;},
+fridge(){const g=new THREE.Group(),p=std(0xb9bec4,.55,.28),st=steelM(),dk=std(0x222326,.2,.5);g.userData.paint=p;
+  g.add(mesh(RB(1.3,3,1.2,.08),p,0,1.55,0));
+  g.add(mesh(new THREE.BoxGeometry(1.28,.018,.02),dk,0,2.12,.6));
+  g.add(mesh(RB(.06,.55,.07,.03),st,.5,2.45,.64));g.add(mesh(RB(.06,1.1,.07,.03),st,.5,1.45,.64));
+  g.add(mesh(new THREE.PlaneGeometry(.28,.38),label(.28,.38,'-18°','#7fd7ff','#0a0d12',.32),-.3,1.75,.602));
+  for(const x of[-.5,.5])for(const z of[-.45,.45])g.add(mesh(new THREE.CylinderGeometry(.05,.05,.05,12),dk,x,.03,z));return g;},
+washer(){const g=new THREE.Group(),p=std(0xf4f4f2,.1,.3),sv=std(0xc8ccd2,1,.2);g.userData.paint=p;
+  g.add(mesh(RB(1.4,1.6,1.3,.08),p,0,.82,0));
+  g.add(mesh(new THREE.BoxGeometry(1.34,.26,.02),std(0x1c1d21,.3,.35),0,1.45,.652));
+  const k=mesh(new THREE.CylinderGeometry(.1,.1,.06,32),sv,.45,1.45,.68);k.rotation.x=Math.PI/2;g.add(k);
+  g.add(mesh(new THREE.PlaneGeometry(.3,.12),label(.3,.12,'1:25','#ffd36b','#0a0a0c',.7),-.15,1.45,.664));
+  const d=mesh(new THREE.TorusGeometry(.43,.07,24,64),sv,0,.72,.67);g.add(d);
+  g.add(mesh(new THREE.CircleGeometry(.41,48),darkGlass(),0,.72,.69));
+  g.add(mesh(new THREE.CircleGeometry(.36,48),std(0x6e7378,1,.35),0,.72,.62));return g;},
+mixer(){const g=new THREE.Group(),p=std(0xd33f2f,.1,.3),bk=blackM();g.userData.paint=p;
+  g.add(mesh(RB(1,.72,.85,.14),p,0,.36,0));
+  const k=mesh(new THREE.CylinderGeometry(.11,.11,.08,32),std(0xc8ccd2,1,.2),0,.34,.45);k.rotation.x=Math.PI/2;g.add(k);
+  g.add(mesh(new THREE.CylinderGeometry(.36,.36,.08,48),bk,0,.76,0));
+  const jar=lathe([[.001,0],[.3,0],[.34,.08],[.41,.95],[.45,1.02],[.44,1.04]],new THREE.MeshPhysicalMaterial({color:0xdfe8ee,metalness:.9,roughness:.12}));jar.position.y=.8;g.add(jar);
+  g.add(mesh(new THREE.CylinderGeometry(.46,.46,.08,48),bk,0,1.88,0));
+  g.add(mesh(RB(.1,.72,.14,.04),bk,.5,1.25,0));return g;},
+sofa(){const g=new THREE.Group(),f=std(0x1f6f6b,0,.95),wd=std(0x5a3418,0,.5);g.userData.paint=f;
+  g.add(mesh(RB(3.2,.45,1.3,.08),f,0,.45,0));
+  g.add(mesh(RB(3.2,.95,.3,.13),f,0,1.0,-.5));
+  for(const s of[-1,1])g.add(mesh(RB(.34,.8,1.32,.14),f,s*1.6,.72,0));
+  for(const x of[-.97,0,.97]){g.add(mesh(RB(.95,.25,1.0,.11),f,x,.8,.1));g.add(mesh(RB(.93,.6,.24,.11),f,x,1.17,-.27));}
+  for(const x of[-1.5,1.5])for(const z of[-.55,.55])g.add(mesh(new THREE.CylinderGeometry(.045,.03,.23,12),wd,x,.115,z));return g;},
+chair(){const g=new THREE.Group(),wd=std(0x7a4a26,0,.5),c=std(0x7a1f2b,0,.9);g.userData.paint=c;
+  for(const x of[-.45,.45])for(const z of[-.45,.45])g.add(mesh(new THREE.BoxGeometry(.08,1,.08),wd,x,.5,z));
+  g.add(mesh(new THREE.BoxGeometry(1,.08,1),wd,0,1.02,0));g.add(mesh(RB(.92,.12,.92,.05),c,0,1.12,.02));
+  for(const x of[-.45,.45])g.add(mesh(new THREE.BoxGeometry(.08,1.25,.08),wd,x,1.66,-.45));
+  for(const y of[1.55,1.8,2.05])g.add(mesh(new THREE.BoxGeometry(.84,.09,.05),wd,0,y,-.45));
+  g.add(mesh(RB(1.06,.16,.11,.05),wd,0,2.3,-.45));return g;},
+almirah(){const g=new THREE.Group(),p=std(0x8d9399,.45,.32),st=steelM(),dk=std(0x18191b,.2,.5);g.userData.paint=p;
+  g.add(mesh(new THREE.BoxGeometry(1.55,.12,.85),dk,0,.06,0));
+  g.add(mesh(RB(1.6,3.05,.9,.04),p,0,1.645,0));
+  g.add(mesh(new THREE.BoxGeometry(1.68,.09,.98),p,0,3.21,0));
+  g.add(mesh(new THREE.BoxGeometry(.012,2.95,.02),dk,0,1.645,.452));
+  for(const x of[-.39,.39])g.add(mesh(RB(.66,2.6,.03,.012),p,x,1.645,.455));
+  g.add(mesh(RB(.05,.38,.07,.025),st,.1,1.75,.49));g.add(mesh(new THREE.CylinderGeometry(.035,.035,.02,20).rotateX(Math.PI/2),st,-.1,1.75,.47));return g;},
+cooker(){const g=new THREE.Group(),s=steelM(),bk=blackM();
+  g.add(lathe([[.001,0],[.74,0],[.8,.05],[.82,.88],[.86,.93],[.86,.96],[.8,.96]],s));
+  g.add(lathe([[.84,.97],[.72,1.04],[.42,1.12],[.12,1.15],[.001,1.15]],steelM()));
+  g.add(mesh(RB(1.3,.12,.2,.05),bk,1.45,.84,0));g.add(mesh(RB(1.22,.1,.16,.05),bk,1.4,1.07,0));
+  g.add(mesh(RB(.36,.09,.16,.04),bk,-1.0,.84,0));
+  g.add(mesh(new THREE.CylinderGeometry(.07,.1,.22,24),bk,0,1.26,0));g.add(mesh(new THREE.SphereGeometry(.06,16,12),bk,0,1.4,0));return g;},
+kodam(){const g=new THREE.Group(),p=std(0xc9a34a,1,.18);g.userData.paint=p;
+  g.add(lathe([[.001,0],[.35,0],[.62,.1],[.8,.36],[.84,.62],[.74,.92],[.48,1.15],[.31,1.3],[.28,1.45],[.36,1.54],[.43,1.6],[.38,1.63],[.26,1.52]],p));return g;},
+lamp(){const g=new THREE.Group(),s=silverM();g.userData.paint=s;
+  g.add(lathe([[.001,0],[.85,0],[.88,.05],[.8,.13],[.55,.21],[.34,.31],[.2,.46],[.14,.6],[.22,.66],[.14,.72],[.11,1.6],[.19,1.66],[.11,1.72],[.1,2.2],[.17,2.26],[.1,2.32],[.13,2.42],[.55,2.5],[.76,2.6],[.8,2.66],[.72,2.64],[.42,2.57],[.14,2.57],[.1,2.66],[.16,2.92],[.07,3.12],[.02,3.24],[.001,3.27]],s));
+  const fl=[];for(let i=0;i<5;i++){const a=i/5*Math.PI*2,f=new THREE.Group();f.position.set(Math.cos(a)*.7,2.7,Math.sin(a)*.7);
+    const o=mesh(new THREE.ConeGeometry(.07,.28,16),new THREE.MeshBasicMaterial({color:0xff9a2e}),0,.14,0),c=mesh(new THREE.ConeGeometry(.035,.16,12),new THREE.MeshBasicMaterial({color:0xfff2c2}),0,.09,0);
+    f.add(o,c);g.add(f);fl.push(f);}
+  const l=new THREE.PointLight(0xffa040,3,6);l.position.y=2.9;g.add(l);g.userData.flames=fl;return g;},
+silverset(){const g=new THREE.Group();
+  g.add(lathe([[.001,0],[1.1,0],[1.25,.08],[1.36,.13],[1.33,.15],[1.2,.1],[.001,.035]],silverM()));
+  const t=lathe([[.001,0],[.28,0],[.3,.02],[.36,.78],[.37,.81],[.34,.81],[.27,.05],[.001,.05]],silverM());t.position.set(.45,.04,-.35);g.add(t);
+  const b=lathe([[.001,0],[.15,0],[.3,.06],[.38,.2],[.36,.22],[.27,.1],[.001,.08]],silverM());b.position.set(-.45,.04,-.2);g.add(b);
+  const b2=b.clone();b2.position.set(-.1,.04,.55);b2.scale.setScalar(.8);g.add(b2);return g;}
+};
+
+const PRODUCTS=[
+ {id:'tv',cat:'Electronics',name:'LED Smart TV',desc:'Edge-to-edge 4K picture with a slim metal stand. Wall-mount and table-top installation available.',specs:['32″ – 75″','4K / Full HD','Smart OS','Wall-mount'],sw:null},
+ {id:'ac',cat:'Electronics',name:'Split Air Conditioner',desc:'Inverter split AC that cools fast and stays quiet through Surandai summers. Installation by our team.',specs:['1 – 2 ton','Inverter','5-star options','Copper coil'],sw:null},
+ {id:'fridge',cat:'Appliances',name:'Double-Door Refrigerator',desc:'Frost-free double door with a digital panel and flat-door finish. Pick a colour that suits your kitchen.',specs:['240 – 500 L','Frost-free','Inverter compressor'],sw:[['Steel','#b9bec4'],['Maroon','#7a1f2b'],['Black','#1c1d20'],['Ivory','#f2f1ec']]},
+ {id:'washer',cat:'Appliances',name:'Front-Load Washing Machine',desc:'Gentle on silk sarees, tough on stains. Front-load and top-load models in fully automatic and semi-automatic.',specs:['6 – 10 kg','Fully automatic','Quick wash'],sw:[['White','#f4f4f2'],['Silver','#9aa1a8'],['Graphite','#2a2c31']]},
+ {id:'mixer',cat:'Appliances',name:'Mixer Grinder',desc:'Powerful motor with stainless jars for idli batter, chutneys and masala — the heart of every Tamil kitchen.',specs:['500 – 1000 W','3 – 4 jars','Overload protection'],sw:[['Red','#d33f2f'],['White','#f2f1ec'],['Black','#1d1e22'],['Blue','#2f6f8f']]},
+ {id:'sofa',cat:'Furniture',name:'Three-Seater Sofa',desc:'Deep cushions, solid wood legs and a fabric you choose. Matching single seaters available.',specs:['3-seater','Fabric / leatherette','Wooden legs'],sw:[['Teal','#1f6f6b'],['Mustard','#d9a441'],['Maroon','#7a1f2b'],['Grey','#6b6f76']]},
+ {id:'chair',cat:'Furniture',name:'Teak Dining Chair',desc:'Classic slatted back in solid wood with a cushioned seat. Sold singly or as dining sets.',specs:['Solid wood','Cushioned seat','Dining sets'],sw:[['Maroon','#7a1f2b'],['Teal','#1f6f6b'],['Mustard','#d9a441'],['Cream','#efe6d2']]},
+ {id:'almirah',cat:'Furniture',name:'Steel Almirah',desc:'Double-door steel bureau with locker and shelves — the trusted wedding gift for generations.',specs:['Double door','Inner locker','Powder-coated'],sw:[['Grey','#8d9399'],['Maroon','#7a1f2b'],['Peacock','#3c6e71'],['Ivory','#ece6d6']]},
+ {id:'cooker',cat:'Vessels',name:'Pressure Cooker',desc:'Mirror-finish stainless steel cooker with a safety valve and cool-touch handles.',specs:['2 – 10 L','Stainless steel','Induction base'],sw:null},
+ {id:'kodam',cat:'Vessels',name:'Kodam Water Pot',desc:'The traditional kodam, hand-finished in brass, copper or stainless steel. A must for seervarisai.',specs:['Brass · Copper · Steel','Wedding seervarisai'],sw:[['Brass','#c9a34a'],['Copper','#b8673f'],['Steel','#dfe3e8']]},
+ {id:'lamp',cat:'Pure Silver',name:'Silver Kuthuvilakku',desc:'Five-faced pure silver lamp for the pooja room — lit here so you can see how it glows.',specs:['Pure silver','5 faces','Gift-boxed'],sw:null},
+ {id:'silverset',cat:'Pure Silver',name:'Silver Plate & Tumbler Set',desc:'Pure silver plate, tumbler and bowls — the timeless gift for weddings, babies and housewarmings.',specs:['Pure silver','Engraving on request','Gift set'],sw:null}
+];
+const CATS=['All','Electronics','Appliances','Furniture','Vessels','Pure Silver'];
+
+function build(id,size){const g=B[id]();const w=new THREE.Group();w.add(g);
+  g.scale.setScalar(1);const b=new THREE.Box3().setFromObject(g),s=new THREE.Vector3();b.getSize(s);
+  const k=size/Math.max(s.x,s.y,s.z);g.scale.setScalar(k);g.updateMatrixWorld(true);
+  const b2=new THREE.Box3().setFromObject(g),c=new THREE.Vector3();b2.getCenter(c);g.position.set(-c.x,-b2.min.y,-c.z);
+  w.userData={paint:g.userData.paint,flames:g.userData.flames,h:b2.max.y-b2.min.y,r:Math.max(b2.max.x-b2.min.x,b2.max.z-b2.min.z)/2};return w;}
+
+function makeRenderer(canvas,opts={}){const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,...opts});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+  const pm=new THREE.PMREMGenerator(r);const env=pm.fromScene(new RoomEnvironment(r),.04).texture;return{r,env};}
+function lights(scene){scene.add(new THREE.HemisphereLight(0xfff1dc,0x1a120a,.6));const d=new THREE.DirectionalLight(0xffe2b0,1.6);d.position.set(4,6,5);scene.add(d);const rim=new THREE.DirectionalLight(0xe0a83e,1.2);rim.position.set(-5,3,-4);scene.add(rim);}
+function flicker(w,t){(w.userData.flames||[]).forEach((f,i)=>{const s=1+Math.sin(t*12+i*1.7)*.08+Math.sin(t*23+i)*.05;f.scale.set(1,s,1);});}
+
+/* ---------- HERO turntable ---------- */
+(function hero(){const cv=document.getElementById('heroCanvas');const {r,env}=makeRenderer(cv);
+  const scene=new THREE.Scene();scene.environment=env;lights(scene);
+  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,3.2,9.6);cam.lookAt(0,.9,0);
+  const table=new THREE.Group();scene.add(table);
+  table.add(mesh(new THREE.CylinderGeometry(3.6,3.75,.22,96),std(0x1b1610,.6,.35),0,-.11,0));
+  const ring=mesh(new THREE.TorusGeometry(3.66,.025,12,160),new THREE.MeshBasicMaterial({color:0xe0a83e}),0,0,0);ring.rotation.x=Math.PI/2;table.add(ring);
+  const items=[['tv',2.1],['lamp',1.8],['sofa',2.1],['fridge',1.9]];const ws=[];
+  items.forEach(([id,s],i)=>{const w=build(id,s),a=i/items.length*Math.PI*2;w.position.set(Math.sin(a)*2.2,0,Math.cos(a)*2.2);w.rotation.y=a;w.add(blob(w.userData.r*1.2));table.add(w);ws.push(w);});
+  let mx=0,my=0,vis=true;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(10,4.4/(Math.tan(THREE.MathUtils.degToRad(16))*cam.aspect));cam.updateProjectionMatrix();}
+  addEventListener('resize',size);size();const clk=new THREE.Clock();
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clk.getElapsedTime();
+    table.rotation.y=t*.22;cam.position.x+=(mx*1.6-cam.position.x)*.04;cam.position.y+=(cam.position.z*.36-my*1.2-cam.position.y)*.04;cam.lookAt(0,.9,0);
+    ws.forEach(w=>flicker(w,t));r.render(scene,cam);})();
+})();
+
+/* ---------- SHOWROOM stage ---------- */
+const stageCv=document.getElementById('stageCanvas');const S=makeRenderer(stageCv);
+const sScene=new THREE.Scene();sScene.environment=S.env;lights(sScene);
+const sCam=new THREE.PerspectiveCamera(35,1,.05,100);
+const ctr=new OrbitControls(sCam,stageCv);ctr.enableDamping=true;ctr.enablePan=false;ctr.autoRotate=true;ctr.autoRotateSpeed=1.6;ctr.minDistance=2.2;ctr.maxDistance=11;ctr.maxPolarAngle=Math.PI*.52;
+const ped=new THREE.Group();sScene.add(ped);
+ped.add(mesh(new THREE.CylinderGeometry(1.9,2,.16,96),std(0x15110b,.7,.3),0,-.08,0));
+const pr=mesh(new THREE.TorusGeometry(1.95,.02,12,160),new THREE.MeshBasicMaterial({color:0xe0a83e}),0,0,0);pr.rotation.x=Math.PI/2;ped.add(pr);
+let cur=null,curP=null,popT=1;
+function fitCam(w){const h=w.userData.h,d=Math.max(h,w.userData.r*2)*1.9+1.4;sCam.position.set(d*.62,h*.55+d*.3,d*.78);ctr.target.set(0,h*.45,0);ctr.update();}
+function show(p){if(cur){ped.remove(cur);}
+  cur=build(p.id,2.5);cur.add(blob(cur.userData.r*1.25));ped.add(cur);curP=p;popT=0;fitCam(cur);
+  if(p.sw&&cur.userData.paint)cur.userData.paint.color.set(p.sw[0][1]);}
+function sSize(){const w=stageCv.clientWidth,h=stageCv.clientHeight;S.r.setSize(w,h,false);sCam.aspect=w/h;sCam.updateProjectionMatrix();}
+new ResizeObserver(sSize).observe(stageCv);
+let sVis=true;new IntersectionObserver(([e])=>sVis=e.isIntersecting).observe(stageCv);
+const sClk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!sVis)return;const t=sClk.getElapsedTime();
+  if(cur){if(popT<1){popT=Math.min(1,popT+.045);const e=1-Math.pow(1-popT,3);cur.scale.setScalar(.6+.4*e);cur.position.y=(1-e)*.6;}flicker(cur,t);}
+  ctr.update();S.r.render(sScene,sCam);})();
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);let activeCat='All';
+const tabs=$('tabs');CATS.forEach(c=>{const b=document.createElement('button');b.className='tab'+(c==='All'?' on':'');b.textContent=c;b.role='tab';b.onclick=()=>setCat(c);tabs.appendChild(b);});
+const rail=$('rail');const thumbs={};
+PRODUCTS.forEach(p=>{const b=document.createElement('button');b.className='card';b.dataset.id=p.id;b.dataset.cat=p.cat;
+  b.innerHTML=`<div class="ph"><span class="ld"></span></div><b>${p.name}</b><small>${p.cat}</small>`;b.onclick=()=>select(p.id,true);rail.appendChild(b);});
+function setCat(c){activeCat=c;[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===c));
+  let first=null;[...rail.children].forEach(el=>{const ok=c==='All'||el.dataset.cat===c;el.style.display=ok?'':'none';if(ok&&!first)first=el.dataset.id;});
+  rail.scrollTo({left:0,behavior:'smooth'});if(first&&(c!=='All'||!curP))select(first);}
+function select(id,scroll){const p=PRODUCTS.find(x=>x.id===id);show(p);
+  [...rail.children].forEach(el=>el.classList.toggle('on',el.dataset.id===id));
+  $('pCat').textContent=p.cat;$('pName').textContent=p.name;$('pDesc').textContent=p.desc;
+  $('pSpecs').innerHTML=p.specs.map(s=>`<span>${s}</span>`).join('');
+  const sw=$('pSw');sw.innerHTML='';$('pSwWrap').style.display=p.sw?'':'none';
+  (p.sw||[]).forEach(([n,h],i)=>{const b=document.createElement('button');b.className='sw'+(i===0?' on':'');b.style.background=h;b.title=n;b.setAttribute('aria-label',n+' finish');
+    b.onclick=()=>{cur.userData.paint&&cur.userData.paint.color.set(h);[...sw.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');updEnq(p,n);};sw.appendChild(b);});
+  updEnq(p,p.sw?p.sw[0][0]:null);
+  if(scroll&&innerWidth<980)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'});}
+function updEnq(p,finish){$('pEnq').href='https://wa.me/919047806600?text='+encodeURIComponent(`Hi, I'm interested in the ${p.name}${finish?' ('+finish+')':''} from your 3D showroom. Please share price and availability.`);}
+$('spinBtn').onclick=e=>{ctr.autoRotate=!ctr.autoRotate;e.currentTarget.classList.toggle('on',ctr.autoRotate);};
+$('resetBtn').onclick=()=>cur&&fitCam(cur);
+const step=()=>rail.clientWidth*.8;$('railPrev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});$('railNext').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:200,behavior:'smooth'});if(e.key==='ArrowLeft')rail.scrollBy({left:-200,behavior:'smooth'});});
+document.querySelectorAll('.cat-tile').forEach(t=>t.onclick=()=>{setCat(t.dataset.cat);$('showroom').scrollIntoView({behavior:'smooth'});});
+select('tv');
+
+/* 3D-rendered thumbnails for every card */
+(function renderThumbs(){const c=document.createElement('canvas');const {r,env}=makeRenderer(c,{preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(320,320,false);
+  const sc=new THREE.Scene();sc.environment=env;lights(sc);const cam=new THREE.PerspectiveCamera(32,1,.05,100);let i=0;
+  (function next(){if(i>=PRODUCTS.length){r.dispose();return;}const p=PRODUCTS[i++];const w=build(p.id,2.4);w.add(blob(w.userData.r*1.2));w.rotation.y=-.55;sc.add(w);
+    const h=w.userData.h,d=Math.max(h,w.userData.r*2)*1.9+1.2;cam.position.set(d*.15,h*.5+d*.28,d);cam.lookAt(0,h*.46,0);r.render(sc,cam);
+    const img=new Image();img.alt=p.name;img.src=c.toDataURL('image/png');const ph=rail.querySelector(`[data-id="${p.id}"] .ph`);ph.innerHTML='';ph.appendChild(img);sc.remove(w);setTimeout(next,30);})();
+})();
+
+/* ---------- page polish ---------- */
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;let k=0;const tm=setInterval(()=>{k++;el.textContent=Math.round(n*k/40);if(k>=40)clearInterval(tm);},28);});}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText('+91 90478 06600');$('copyOk').textContent='Copied: +91 90478 06600';}catch{$('copyOk').textContent='Phone: +91 90478 06600';}};
+</script>
+</body>
+</html>
